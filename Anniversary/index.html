@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สุขสันต์วันครบรอบนะ!</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #ffe6e6;
+            font-family: 'Sarabun', sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 95%;
+            width: 500px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 { 
+            color: #ff4d4d; 
+            font-size: 24px; 
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #ff4d4d;
+            margin-top: 0;
+        }
+
+        p { 
+            color: #555; 
+            font-size: 18px; 
+            line-height: 1.6; 
+        }
+
+        .btn {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(255, 77, 77, 0.4);
+        }
+
+        .btn:hover { 
+            transform: scale(1.05); 
+            background-color: #ff3333; 
+        }
+
+        #surpriseContent {
+            display: none; 
+            opacity: 0;
+            transition: opacity 1s ease-in;
+        }
+
+        .video-frame video {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* หัวใจพุ่ง */
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 20px;
+            animation: floatUp linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-110vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="welcomeScreen">
+            <h1>🎁 มีของขวัญจะให้...</h1>
+            <p>ลองกดปุ่มข้างล่างดูสิ</p>
+            <button class="btn" onclick="showSurprise()">กดตรงนี้เลย</button>
+        </div>
+
+        <div id="surpriseContent">
+            <h1>Happy Anniversary!</h1>
+            <h2>5 เดือน!</h2>
+            
+            <div class="video-frame">
+                <video id="videoPlayer" playsinline></video>
+            </div>
+
+            <p>
+                ขอบคุณที่อยู่ข้างกันมาตลอดนะ<br>
+                รักเธอที่สุดเลย!
+            </p>
+        </div>
+    </div>
+
+    <script>
+        var videos = [
+            "love1.mp4",
+            "love2.mp4",
+            "love3.mp4",
+            "love4.mp4",
+            "love5.mp4"
+        ];
+
+        var current = 0;
+        var player = document.getElementById("videoPlayer");
+        var heartInterval;
+
+        function showSurprise() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            var surprise = document.getElementById('surpriseContent');
+            surprise.style.display = 'block';
+
+            setTimeout(function() {
+                surprise.style.opacity = '1';
+                playVideo(current);
+                startHearts();
+            }, 50);
+        }
+
+        function playVideo(index) {
+            player.src = videos[index];
+            player.load();
+            player.play();
+
+            player.onended = function() {
+                current++;
+                if (current < videos.length) {
+                    playVideo(current);
+                }
+            };
+        }
+
+        function startHearts() {
+            heartInterval = setInterval(function() {
+                var heart = document.createElement("div");
+                heart.className = "heart";
+                heart.innerHTML = "❤️";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.fontSize = (20 + Math.random() * 30) + "px";
+                heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+
+                document.body.appendChild(heart);
+
+                setTimeout(function() {
+                    heart.remove();
+                }, 5000);
+            }, 300);
+        }
+    </script>
+
+</body>
+</html>
